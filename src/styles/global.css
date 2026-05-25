@@ -390,6 +390,33 @@
   --font-display: Georgia, 'Times New Roman', serif;
 }
 
+/* Xbox: Microsoft Xbox gaming console */
+[data-theme="xbox"] {
+  --color-bg: #0e0e0e;
+  --color-bg-card: #1a1a1a;
+  --color-bg-hover: #252525;
+  --color-text: #ffffff;
+  --color-text-muted: #9ea7b0;
+  --color-primary: #107C10;
+  --color-secondary: #0a5e0a;
+  --color-tertiary: #52b043;
+  --color-accent: #52b043;
+  --color-green: #107C10;
+  --color-tag-bg: rgba(16, 124, 16, 0.15);
+  --color-tag-text: #52b043;
+  --color-border: rgba(16, 124, 16, 0.2);
+  --color-header-bg: rgba(14, 14, 14, 0.95);
+}
+
+[data-theme="xbox"] .tool-card {
+  border: 1px solid rgba(16, 124, 16, 0.25) !important;
+}
+
+[data-theme="xbox"] .tool-card:hover {
+  border-color: #107C10 !important;
+  box-shadow: 0 0 16px rgba(16, 124, 16, 0.3);
+}
+
 /* Retro: amber CRT monitor */
 [data-theme="retro"] {
   --color-bg: #1a1200;
