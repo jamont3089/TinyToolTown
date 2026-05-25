@@ -6,11 +6,11 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: pages
+  group: star-counts
   cancel-in-progress: true
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -28,6 +28,13 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/refresh-stars.mjs
+
+      - name: Commit updated star counts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add src/data/star-counts.json
+          git diff --staged --quiet || git commit -m "chore: refresh star counts [skip ci]" && git push
 
       - run: npm install
 
